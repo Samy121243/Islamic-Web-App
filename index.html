@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>منارة - موقع إسلامي متكامل</title>
+    <meta
+      name="description"
+      content="موقع إسلامي متكامل لقراءة القرآن الكريم، الأذكار، مواقيت الصلاة، المقالات الإسلامية، والتقويم الهجري."
+    />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#064e3b" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="main-header">
+      <div class="container header-inner">
+        <div class="logo">
+          <span class="logo-mark">﷽</span>
+          <span class="logo-text">منارة</span>
+        </div>
+        <nav class="main-nav">
+          <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة">
+            <span></span><span></span><span></span>
+          </button>
+          <ul id="navMenu">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#quran">القرآن الكريم</a></li>
+            <li><a href="#azkar">الأذكار</a></li>
+            <li><a href="#tasbeeh">السبحة الإلكترونية</a></li>
+            <li><a href="#prayer-times">مواقيت الصلاة</a></li>
+            <li><a href="#articles">مقالات إسلامية</a></li>
+            <li><a href="#calendar">التقويم الهجري</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <button
+            id="themeToggle"
+            class="icon-button"
+            aria-label="تبديل الوضع الليلي"
+          >
+            🌙
+          </button>
+          <button id="globalSearchBtn" class="icon-button" aria-label="بحث">
+            🔍
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Charity Banner -->
+    <div class="charity-banner">
+      <div class="container charity-banner-content">
+        <div class="charity-icon">🤲</div>
+        <div class="charity-text">
+          <h3>صدقة جارية</h3>
+          <p>
+            هذا الموقع وكافة أعماله صدقة جارية على روح جدتي الحاجة
+            <strong>سوسن عبده</strong> وجدي
+            <strong>نجيب عبدالرحمن عبده</strong> رحمهما الله وأسكنهما فسيح جناته
+          </p>
+        </div>
+        <button
+          class="charity-close"
+          onclick="this.parentElement.parentElement.style.display = 'none'"
+          aria-label="إغلاق"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Global Search Modal -->
+    <div class="modal" id="searchModal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-content">
+        <button class="modal-close" data-close-modal>&times;</button>
+        <h2>بحث في الموقع</h2>
+        <input
+          type="search"
+          id="globalSearchInput"
+          placeholder="ابحث عن سورة، ذكر، أو مقال..."
+        />
+        <div id="globalSearchResults" class="search-results"></div>
+      </div>
+    </div>
+
+    <!-- Article Modal -->
+    <div class="modal" id="articleModal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-article-modal></div>
+      <div class="modal-content modal-article">
+        <button class="modal-close" data-close-article-modal>&times;</button>
+        <div class="article-modal-header">
+          <h2 id="articleModalTitle">—</h2>
+          <div class="article-modal-meta">
+            <span id="articleModalDate">—</span>
+            <span id="articleModalTag" class="article-tag">—</span>
+            <span id="articleModalRead">—</span>
+          </div>
+        </div>
+        <div id="articleModalBody" class="article-modal-body"></div>
+      </div>
+    </div>
+
+    <main>
+      <!-- Hero / Home -->
+      <section id="home" class="section hero">
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <h1>﴿ إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ ﴾</h1>
+            <p>
+              مرحباً بك في <strong>منارة</strong>، منصّة إسلامية عصرية تجمع بين
+              جمال التصميم وسهولة الاستخدام لقراءة القرآن، الأذكار، مواقيت
+              الصلاة، والمزيد.
+            </p>
+            <div class="hero-actions">
+              <a href="#quran" class="btn btn-primary">ابدأ بقراءة القرآن</a>
+              <a href="#azkar" class="btn btn-outline">افتح الأذكار اليومية</a>
+            </div>
+            <div class="quick-links">
+              <a href="#tasbeeh">سبحة إلكترونية</a>
+              <a href="#prayer-times">مواقيت الصلاة</a>
+              <a href="#articles">مقالات وخواطر</a>
+            </div>
+          </div>
+          <div class="hero-slider" aria-label="آيات وأقوال">
+            <div id="verseSlider" class="slider"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quran Section -->
+      <section id="quran" class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>القرآن الكريم</h2>
+            <div class="section-controls">
+              <input
+                type="search"
+                id="quranSearch"
+                placeholder="ابحث عن سورة..."
+              />
+              <button id="quranNightModeToggle" class="chip">
+                وضع قراءة الليل
+              </button>
+            </div>
+          </div>
+          <div class="quran-layout">
+            <aside class="quran-surah-list" aria-label="قائمة السور">
+              <ul id="surahList"></ul>
+            </aside>
+            <div class="quran-reader" id="quranReader">
+              <div class="quran-reader-header">
+                <h3 id="currentSurahName">اختر سورة للبدء</h3>
+                <div class="quran-reader-actions">
+                  <button id="quranPlayBtn" class="btn btn-sm" disabled>
+                    تشغيل التلاوة
+                  </button>
+                  <button id="quranStopBtn" class="btn btn-sm" disabled>
+                    إيقاف
+                  </button>
+                </div>
+              </div>
+              <div class="quran-search-inside">
+                <input
+                  type="search"
+                  id="ayahSearch"
+                  placeholder="بحث داخل السورة..."
+                />
+              </div>
+              <div id="quranContent" class="quran-content"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Azkar Section -->
+      <section id="azkar" class="section alt-bg">
+        <div class="container">
+          <div class="section-header">
+            <h2>الأذكار اليومية</h2>
+            <div class="section-controls">
+              <select id="azkarCategoryFilter">
+                <option value="all">كل الأذكار</option>
+                <option value="morning">أذكار الصباح</option>
+                <option value="evening">أذكار المساء</option>
+                <option value="sleep">أذكار النوم</option>
+                <option value="prayer">أذكار بعد الصلاة</option>
+              </select>
+              <input
+                type="search"
+                id="azkarSearch"
+                placeholder="بحث في الأذكار..."
+              />
+            </div>
+          </div>
+
+          <div id="azkarFavoritesBar" class="favorites-bar">
+            <h3>أذكاري المفضلة</h3>
+            <div id="favoriteAzkarChips" class="chips-row"></div>
+          </div>
+
+          <div id="azkarList" class="azkar-grid"></div>
+        </div>
+      </section>
+
+      <!-- Digital Tasbeeh -->
+      <section id="tasbeeh" class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>السبحة الإلكترونية</h2>
+          </div>
+          <div class="tasbeeh-layout">
+            <div class="tasbeeh-display">
+              <div class="tasbeeh-phrase">
+                <label for="tasbeehPhraseSelect">الذكر الحالي</label>
+                <select id="tasbeehPhraseSelect">
+                  <option value="سبحان الله">سبحان الله</option>
+                  <option value="الحمد لله">الحمد لله</option>
+                  <option value="الله أكبر">الله أكبر</option>
+                  <option value="لا إله إلا الله">لا إله إلا الله</option>
+                  <option value="سبحان الله وبحمده">سبحان الله وبحمده</option>
+                  <option value="سبحان الله العظيم">سبحان الله العظيم</option>
+                  <option value="سبحان الله وبحمده سبحان الله العظيم">
+                    سبحان الله وبحمده سبحان الله العظيم
+                  </option>
+                  <option value="أستغفر الله">أستغفر الله</option>
+                  <option value="أستغفر الله وأتوب إليه">
+                    أستغفر الله وأتوب إليه
+                  </option>
+                  <option value="لا حول ولا قوة إلا بالله">
+                    لا حول ولا قوة إلا بالله
+                  </option>
+                  <option value="اللهم صل على محمد">اللهم صل على محمد</option>
+                  <option
+                    value="سبحان الله والحمد لله ولا إله إلا الله والله أكبر"
+                  >
+                    سبحان الله والحمد لله ولا إله إلا الله والله أكبر
+                  </option>
+                </select>
+              </div>
+              <div class="tasbeeh-counter" id="tasbeehCounter">0</div>
+              <div class="tasbeeh-buttons">
+                <button id="tasbeehIncrement" class="btn btn-primary">
+                  سَبِّح
+                </button>
+                <button id="tasbeehReset" class="btn btn-outline">تصفير</button>
+              </div>
+              <p class="tasbeeh-note">
+                يتم حفظ العد لكل ذكر في جهازك تلقائياً حتى بعد إغلاق الموقع.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Prayer Times -->
+      <section id="prayer-times" class="section alt-bg">
+        <div class="container">
+          <div class="section-header">
+            <h2>مواقيت الصلاة</h2>
+            <p class="section-subtitle" id="prayerLocationLabel">
+              جاري تحديد موقعك بإذن الله...
+            </p>
+          </div>
+          <div class="prayer-times-layout">
+            <div class="prayer-times-card">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الصلاة</th>
+                    <th>الوقت</th>
+                  </tr>
+                </thead>
+                <tbody id="prayerTimesTable">
+                  <tr>
+                    <td colspan="2">جاري تحميل المواقيت...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="next-prayer-card">
+              <h3>الصلاة القادمة</h3>
+              <p id="nextPrayerName">—</p>
+              <p id="nextPrayerTime">—</p>
+              <div class="countdown" id="prayerCountdown">--:--:--</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Articles -->
+      <section id="articles" class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>مقالات وإضاءات إسلامية</h2>
+          </div>
+          <div id="articlesGrid" class="articles-grid"></div>
+        </div>
+      </section>
+
+      <!-- Islamic Calendar -->
+      <section id="calendar" class="section alt-bg">
+        <div class="container">
+          <div class="section-header">
+            <h2>التقويم الهجري</h2>
+          </div>
+          <div class="calendar-card">
+            <p id="hijriDate">جاري تحميل التاريخ الهجري...</p>
+            <ul id="islamicEvents" class="events-list"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="main-footer">
+      <div class="container footer-inner">
+        <p>منارة &copy; <span id="year"></span> - جميع الحقوق محفوظة</p>
+        <p>﴿ وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ ﴾</p>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>
